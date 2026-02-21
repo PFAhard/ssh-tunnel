@@ -1,7 +1,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use async_trait::async_trait;
 use russh::client;
 use russh::keys::load_secret_key;
@@ -46,10 +46,10 @@ pub struct SshSession {
 impl SshSession {
     pub async fn connect(server: &ServerConfig, key: &SshKey) -> Result<Self> {
         let config = Arc::new(client::Config {
-            window_size: 8 * 1024 * 1024,  // 8 MB channel window (vs 2 MB default)
-            maximum_packet_size: 32768,     // max allowed by russh without warning
+            window_size: 8 * 1024 * 1024, // 8 MB channel window (vs 2 MB default)
+            maximum_packet_size: 32768,   // max allowed by russh without warning
             keepalive_interval: Some(Duration::from_secs(15)),
-            keepalive_max: 3,               // disconnect after 3 unanswered keepalives (~45 s)
+            keepalive_max: 3, // disconnect after 3 unanswered keepalives (~45 s)
             ..Default::default()
         });
 
@@ -58,10 +58,7 @@ impl SshSession {
             russh::client::connect(config, (&*server.host, server.port), handler).await?;
 
         let auth_res = handle
-            .authenticate_publickey(
-                &server.username,
-                key.0.clone(),
-            )
+            .authenticate_publickey(&server.username, key.0.clone())
             .await?;
 
         if !auth_res {

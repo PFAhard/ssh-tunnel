@@ -1,4 +1,3 @@
 /target
 config.toml
 .claude/settings.local.json
-Cargo.lock

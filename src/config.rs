@@ -44,13 +44,21 @@ fn expand_tilde(path: &str) -> PathBuf {
 pub fn load_config(path: &Path) -> anyhow::Result<Config> {
     let content = std::fs::read_to_string(path)
         .with_context(|| format!("Failed to read config file: {}", path.display()))?;
-    let config: Config =
-        toml::from_str(&content).with_context(|| "Failed to parse config file")?;
+    let config: Config = toml::from_str(&content).context("Failed to parse config file")?;
 
-    anyhow::ensure!(!config.tunnels.is_empty(), "At least one tunnel must be defined");
+    anyhow::ensure!(
+        !config.tunnels.is_empty(),
+        "At least one tunnel must be defined"
+    );
     for (i, tunnel) in config.tunnels.iter().enumerate() {
-        anyhow::ensure!(tunnel.local_port != 0, "Tunnel {i}: local_port must be non-zero");
-        anyhow::ensure!(tunnel.remote_port != 0, "Tunnel {i}: remote_port must be non-zero");
+        anyhow::ensure!(
+            tunnel.local_port != 0,
+            "Tunnel {i}: local_port must be non-zero"
+        );
+        anyhow::ensure!(
+            tunnel.remote_port != 0,
+            "Tunnel {i}: remote_port must be non-zero"
+        );
         anyhow::ensure!(
             !tunnel.remote_host.is_empty(),
             "Tunnel {i}: remote_host must be non-empty"
