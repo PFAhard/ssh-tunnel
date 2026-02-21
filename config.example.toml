@@ -1,0 +1,15 @@
+[server]
+host = "example.com"
+port = 22
+username = "user"
+private_key = "~/.ssh/id_ed25519"
+
+[[tunnels]]
+local_port = 8080
+remote_host = "127.0.0.1"
+remote_port = 80
+
+[[tunnels]]
+local_port = 5432
+remote_host = "127.0.0.1"
+remote_port = 5432
