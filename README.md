@@ -1,5 +1,9 @@
-**Disclaimer: This README was written by an AI assistant (Claude). The author has not verified its accuracy — treat it as a starting point and check everything against the actual source code before relying on it.**
+# General purpose ssh tunnel
 
+**Disclaimer: This README was written by an AI assistant (Claude). The author has not verified its accuracy — treat it as a starting point and check everything against the actual source code before relying on it.**
+---
+
+**P.S. comments in code also written by AI, and optimization part for better bandwidth also tunned by AI, you couldn't trust anyone nowadays**
 ---
 
 # ssh-tunnel
